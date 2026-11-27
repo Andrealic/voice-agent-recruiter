@@ -14,6 +14,7 @@ const FIELD_LABELS: Record<string, string> = {
   salary_expectation: "Retribuzione attesa",
   work_mode: "Modalità di lavoro",
   relevant_experience: "Esperienza rilevante",
+  other_processes: "Altri colloqui",
   open_questions: "Domande aperte",
 };
 

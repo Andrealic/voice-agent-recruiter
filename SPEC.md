@@ -67,7 +67,9 @@ Priorità: **P0** = serve per la demo end-to-end. **P1** = utile ma rinviabile. 
 | V1c | P0 | UI della chiamata: stato (connessione, in corso, terminata), mute, riaggancia, indicatore di chi parla | — |
 | V1d | P0 | Token della sessione voice generato lato server, mai chiavi API nel client | La chiave della piattaforma voice non compare nel bundle JS |
 | V2 | P0 | Contesto passato all'agente: profilo candidato + job + motivo del match | L'agente cita correttamente ruolo e azienda |
-| V3 | P0 | Screening: presentazione dell'offerta, interesse, esperienza rilevante, motivazione, disponibilità, RAL attesa, modalità di lavoro, domande del candidato | Prompt in `docs/voice-agent.md` |
+| V3 | P0 | Screening: presentazione dell'offerta, interesse, motivazione, domande dal playbook, disponibilità, RAL attesa, modalità di lavoro, domande del candidato | Prompt in `docs/voice-agent.md` |
+| V3b | P0 | Playbook di screening per ruolo e seniority, scelto dal backend | Software Engineer, Product Manager, Account Executive + generico. File in `packages/core/playbooks/` |
+| V3c | P1 | Playbook per altri ruoli (es. Data, Design, Customer Success, Marketing) | Un file per ruolo, con test di classificazione |
 | V4 | P0 | L'agente dichiara di essere un'AI e che la chiamata è registrata | Frase presente all'inizio di ogni chiamata |
 | V5 | P0 | Webhook di fine chiamata: transcript, durata, esito | Dati salvati nel DB |
 | V6 | P0 | Riassunto e dati strutturati della chiamata, dall'analisi post-call di ElevenLabs | Visibili nello storico |
@@ -95,7 +97,7 @@ Priorità: **P0** = serve per la demo end-to-end. **P1** = utile ma rinviabile. 
 | D5b | Chi riceve il risultato dello screening? | Solo il candidato; anche le aziende | Solo il candidato per l'MVP. Darlo alle aziende richiede accordi con loro (D7) |
 | D6 | Cosa succede dopo la chiamata? | Solo riassunto; email di candidatura preparata; candidatura inviata da noi | Solo riassunto + link candidatura |
 | D7 | Business model | Gratis per candidati, pagano le aziende; freemium; abbonamento | Fuori scope MVP, ma influenza D5b |
-| D8 | EU AI Act: lo screening AI di candidati è "alto rischio" (Allegato III, punto 4) | — | Verificare obblighi e scadenze con un legale prima del lancio in UE |
+| D8 | Vincoli legali dello screening AI (dettagli in `docs/research/screening-playbooks.md`) | — | Far verificare a un legale: divieto di chiedere la retribuzione passata, inclusa la percentuale di obiettivo per i commerciali; obblighi AI Act (art. 50 da agosto 2026, alto rischio da dicembre 2027); D.Lgs. 179/2026 art. 41 (numero e data da controllare su Normattiva); informativa ex art. 1-bis D.Lgs. 152/1997 ai candidati |
 
 ## Decisioni prese
 
@@ -108,7 +110,7 @@ Priorità: **P0** = serve per la demo end-to-end. **P1** = utile ma rinviabile. 
 
 ## Stato implementazione backend
 
-Fatto (da provare end-to-end con chiavi reali): A2, A3, P1, P2, P3, J2, J3, J4, M1, M2, M3, M4, M5, M6, V1d, V2, V3 (prompt), V4 (prompt), V5, V6, V7.
+Fatto (da provare end-to-end con chiavi reali): V3b, A2, A3, P1, P2, P3, J2, J3, J4, M1, M2, M3, M4, M5, M6, V1d, V2, V3 (prompt), V4 (prompt), V5, V6, V7.
 
 Parziale: J1 (14 aziende di esempio, la lista vera dipende da D4), V8 (agente solo in italiano).
 

@@ -45,7 +45,8 @@ supabase/
   migrations/   Migrazioni SQL.
 docs/
   API.md        Contratto API per il frontend.
-  voice-agent.md  Configurazione dell'agente ElevenLabs (prompt, variabili, analisi, webhook).
+  voice-agent.md  Configurazione dell'agente ElevenLabs (prompt, variabili, analisi, webhook, playbook).
+  research/     Ricerche con fonti (es. playbook di screening e vincoli legali).
 SPEC.md         Specifiche MVP e decisioni aperte.
 ```
 
@@ -84,6 +85,7 @@ Niente embedding per ora: si aggiungono solo se la qualità del pre-filtro non b
 - Le migrazioni DB sono file SQL in `supabase/migrations`, mai modifiche manuali in produzione.
 - Il backend usa la service role key, che ignora le RLS: ogni query su dati utente filtra per `user_id`.
 - Se cambia la configurazione dell'agente ElevenLabs, aggiornare `docs/voice-agent.md`.
+- I playbook di screening stanno in `packages/core/playbooks/*.md`. Ogni domanda nuova deve rispettare i vincoli legali qui sotto.
 - Se cambia un endpoint, aggiornare `docs/API.md` e `apps/web/src/lib/types.ts`.
 - Il frontend importa da `@vento/core` solo tipi (`import type`), mai codice: core contiene client server-side.
 - Lo scope è definito da SPEC.md. Una feature non presente in SPEC.md va prima aggiunta lì.
@@ -91,6 +93,12 @@ Niente embedding per ora: si aggiungono solo se la qualità del pre-filtro non b
 ## Vincoli noti
 
 - Dati personali (CV, registrazioni e transcript) sono soggetti a GDPR. Serve consenso esplicito prima della chiamata.
-- Uno screening AI di candidati rientra tra i sistemi "ad alto rischio" dell'EU AI Act (Allegato III, punto 4). Verificare gli obblighi con un legale prima del lancio in UE.
+- Vincoli legali sullo screening, dalla ricerca in `docs/research/screening-playbooks.md`. Sono da verificare con un legale prima del lancio:
+  - L'agente non chiede mai la retribuzione attuale o passata (D.Lgs. 96/2026), solo quella attesa.
+  - Niente domande su caratteristiche protette, né dirette né indirette (Statuto dei Lavoratori art. 8, D.Lgs. 276/2003 art. 10).
+  - L'agente dichiara di essere un'AI (AI Act art. 50).
+  - Niente valutazioni basate su tono di voce o emozioni (AI Act art. 5(1)(f)): si valuta solo cosa dice il candidato.
+  - Le decisioni di assunzione le prende una persona; Vento non decide candidature.
+  - Lo screening AI di candidati è "alto rischio" (AI Act Allegato III, punto 4), con obblighi da dicembre 2027 secondo la ricerca.
 - Niente scraping di siti di job: solo API pubbliche degli ATS.
 - LinkedIn e X sono fuori scope.

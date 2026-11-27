@@ -4,6 +4,7 @@ import { check, checkData, db } from "./db.ts";
 import { env, matchThreshold, maxCallsPerDay } from "./env.ts";
 import { AppError } from "./errors.ts";
 import { CandidateProfileSchema } from "./llm.ts";
+import { playbookFor } from "./playbooks.ts";
 import { truncate } from "./text.ts";
 import { PreferencesSchema } from "./types.ts";
 
@@ -56,7 +57,17 @@ export async function startCall(userId: string, jobId: string): Promise<StartedC
   );
   if (!job) throw new AppError(404, "job_not_found");
 
-  const call = checkData(await db().from("calls").insert({ user_id: userId, job_id: jobId }).select("id").single());
+  const candidate = CandidateProfileSchema.parse(profile.parsed);
+  const preferences = PreferencesSchema.parse(profile.preferences ?? {});
+  const playbook = playbookFor(job.title, candidate.seniority);
+
+  const call = checkData(
+    await db()
+      .from("calls")
+      .insert({ user_id: userId, job_id: jobId, playbook: `${playbook.role}:${playbook.level}` })
+      .select("id")
+      .single(),
+  );
   let token: { token: string; conversationId: string };
   try {
     token = await elevenlabs().conversationalAi.conversations.getWebrtcToken({
@@ -69,8 +80,6 @@ export async function startCall(userId: string, jobId: string): Promise<StartedC
   }
   check(await db().from("calls").update({ conversation_id: token.conversationId }).eq("id", call.id));
 
-  const candidate = CandidateProfileSchema.parse(profile.parsed);
-  const preferences = PreferencesSchema.parse(profile.preferences ?? {});
   return {
     call_id: call.id,
     conversation_id: token.conversationId,
@@ -85,6 +94,7 @@ export async function startCall(userId: string, jobId: string): Promise<StartedC
       job_location: [job.location, job.remote ? "remote" : null].filter(Boolean).join(", "),
       job_description: truncate(job.description, 4000),
       match_reason: match.reason,
+      screening_playbook: playbook.text,
     },
   };
 }
