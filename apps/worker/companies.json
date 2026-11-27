@@ -1,0 +1,16 @@
+[
+  { "ats": "greenhouse", "slug": "stripe", "name": "Stripe" },
+  { "ats": "greenhouse", "slug": "cloudflare", "name": "Cloudflare" },
+  { "ats": "greenhouse", "slug": "gitlab", "name": "GitLab" },
+  { "ats": "greenhouse", "slug": "datadog", "name": "Datadog" },
+  { "ats": "greenhouse", "slug": "mongodb", "name": "MongoDB" },
+  { "ats": "greenhouse", "slug": "n26", "name": "N26" },
+  { "ats": "greenhouse", "slug": "wise", "name": "Wise" },
+  { "ats": "lever", "slug": "spotify", "name": "Spotify" },
+  { "ats": "lever", "slug": "palantir", "name": "Palantir" },
+  { "ats": "lever", "slug": "prima", "name": "Prima", "eu": true },
+  { "ats": "ashby", "slug": "notion", "name": "Notion" },
+  { "ats": "ashby", "slug": "linear", "name": "Linear" },
+  { "ats": "ashby", "slug": "supabase", "name": "Supabase" },
+  { "ats": "ashby", "slug": "satispay", "name": "Satispay" }
+]
