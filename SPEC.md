@@ -2,7 +2,7 @@
 
 Stato: bozza v0.3 (2026-11-27). Da iterare.
 
-Changelog v0.3: scelto ElevenLabs (D1). La chiamata diventa uno screening (D5). Questo repo contiene solo il backend; la UI la sviluppa un collega. Pre-filtro dei match con full-text search Postgres invece degli embedding (M2). Il riassunto della chiamata arriva dall'analisi ElevenLabs (V6).
+Changelog v0.3: scelto ElevenLabs (D1). La chiamata diventa uno screening (D5). Frontend aggiunto in `apps/web`. Pre-filtro dei match con full-text search Postgres invece degli embedding (M2). Il riassunto della chiamata arriva dall'analisi ElevenLabs (V6).
 
 Changelog v0.2: rimossi LinkedIn e X. Solo API pubbliche degli ATS. Chiamata nel browser invece che al telefono: rimossi numero di telefono, OTP SMS e telefonia.
 
@@ -49,7 +49,7 @@ Priorità: **P0** = serve per la demo end-to-end. **P1** = utile ma rinviabile. 
 | M5 | P1 | Ricalcolo match quando cambia il profilo o arrivano nuovi job | I match si aggiornano entro un ciclo di ingestion |
 | M6 | P1 | Feedback utente (pollice su/giù) salvato | Il dato è salvato. Non serve ancora usarlo nel ranking |
 
-## 5. UI (frontend, sviluppato separatamente)
+## 5. UI
 
 | ID | Priorità | Requisito | Criterio di accettazione |
 |----|----------|-----------|--------------------------|
@@ -111,6 +111,8 @@ Priorità: **P0** = serve per la demo end-to-end. **P1** = utile ma rinviabile. 
 Fatto (da provare end-to-end con chiavi reali): A2, A3, P1, P2, P3, J2, J3, J4, M1, M2, M3, M4, M5, M6, V1d, V2, V3 (prompt), V4 (prompt), V5, V6, V7.
 
 Parziale: J1 (14 aziende di esempio, la lista vera dipende da D4), V8 (agente solo in italiano).
+
+Frontend fatto (da provare con chiavi reali): U1, U2, U3, U4, V1, V1b, V1c.
 
 Da fare: P4 (GitHub), J5 (estrazione LLM dei campi dei job), O2, O3, O4, O5.
 

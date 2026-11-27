@@ -4,7 +4,7 @@ Career agent in stile Dex. L'utente carica il CV. Il sistema raccoglie offerte d
 
 Repo: https://github.com/Andrealic/voice-agent-recruiter
 
-Questo repo contiene solo il backend. Il frontend lo sviluppa un collega separatamente e usa l'API descritta in `docs/API.md`.
+Il frontend (`apps/web`) parla con il backend solo tramite l'API descritta in `docs/API.md`.
 
 ## Obiettivo dell'MVP
 
@@ -23,6 +23,7 @@ Tutto quello che non serve a rispondere a questa domanda è fuori scope.
 
 ## Stack
 
+- Frontend: Vite + React + Tailwind (SPA). Login con Supabase Auth, chiamata con `@elevenlabs/react`.
 - API: Node 22 + TypeScript + Hono. Gira come processo Node long-running (eseguito con `tsx`).
 - DB, auth, storage: Supabase (Postgres). Il backend usa la service role key.
 - LLM: Claude API (`claude-opus-5-5`) per parsing CV e ranking dei match.
@@ -35,6 +36,7 @@ Monorepo con npm workspaces.
 
 ```
 apps/
+  web/          SPA React. Pagine: login, onboarding, match, job, chiamata, storico, profilo.
   api/          Hono. Route: /me, /matches, /jobs, /calls, /webhooks/elevenlabs.
   worker/       Ingestion dei job + ricalcolo match. Lista aziende in companies.json.
 packages/
@@ -58,6 +60,7 @@ Regole:
 npm install
 cp .env.example .env.local      # poi compila i valori
 npm run dev                     # API su http://localhost:8787
+npm run dev -w @vento/web       # frontend su http://localhost:5173 (env in apps/web/.env.local)
 npm run ingest                  # ingestion + match (usa .env.local)
 npx tsx apps/worker/src/ingest.ts --dry-run   # legge le board senza DB
 npm run typecheck
@@ -81,7 +84,8 @@ Niente embedding per ora: si aggiungono solo se la qualità del pre-filtro non b
 - Le migrazioni DB sono file SQL in `supabase/migrations`, mai modifiche manuali in produzione.
 - Il backend usa la service role key, che ignora le RLS: ogni query su dati utente filtra per `user_id`.
 - Se cambia la configurazione dell'agente ElevenLabs, aggiornare `docs/voice-agent.md`.
-- Se cambia un endpoint, aggiornare `docs/API.md`.
+- Se cambia un endpoint, aggiornare `docs/API.md` e `apps/web/src/lib/types.ts`.
+- Il frontend importa da `@vento/core` solo tipi (`import type`), mai codice: core contiene client server-side.
 - Lo scope è definito da SPEC.md. Una feature non presente in SPEC.md va prima aggiunta lì.
 
 ## Vincoli noti
