@@ -27,22 +27,36 @@ Tutto quello che non serve a rispondere a questa domanda è fuori scope.
 - Voice agent: piattaforma gestita (Vapi, Retell o ElevenLabs Agents) usata tramite il suo Web SDK. Nessuna telefonia.
 - Job ingestion: job schedulati che leggono le API pubbliche degli ATS (Greenhouse, Lever, Ashby).
 
-## Struttura del repo (target)
+## Struttura del repo
+
+Monorepo con npm workspaces. Due app deployabili e un pacchetto condiviso. Niente altro finché non serve.
 
 ```
-/app            Next.js routes e UI
-/lib            logica condivisa (db, llm, matching, voice)
-/workers        ingestion job e task schedulati
-/supabase       migrazioni SQL e seed
-SPEC.md         lista delle specifiche MVP e decisioni aperte
+apps/
+  web/        Next.js. UI + API routes: auth, upload CV, lista match,
+              token di sessione voice, webhook di fine chiamata.
+  worker/     Script Node schedulato (cron). Ingestion dei job dagli ATS,
+              estrazione campi con LLM, ricalcolo dei match.
+              Contiene la lista aziende (companies.json).
+packages/
+  core/       Codice usato da web e worker: tipi e client DB, modulo LLM
+              con i prompt, normalizzazione job, matching.
+supabase/
+  migrations/ Migrazioni SQL.
+SPEC.md       Specifiche MVP e decisioni aperte.
 ```
+
+Regole:
+- `apps/*` possono importare da `packages/core`. Mai il contrario, mai tra app.
+- Logica usata da una sola app resta in quella app. Si sposta in `core` solo quando serve alla seconda.
+- Il worker è separato da web perché l'ingestion può durare più del timeout delle funzioni serverless. Per l'MVP gira con GitHub Actions cron.
 
 ## Convenzioni
 
 - TypeScript strict. Niente `any` senza commento che spieghi il motivo.
 - Chiavi e segreti solo in `.env.local`. Mai committarli. Mantenere `.env.example` aggiornato.
-- Ogni chiamata LLM passa da un solo modulo in `/lib/llm` con prompt versionati.
-- Le migrazioni DB sono file SQL in `/supabase/migrations`, mai modifiche manuali in produzione.
+- Ogni chiamata LLM passa da un solo modulo in `packages/core` con prompt versionati.
+- Le migrazioni DB sono file SQL in `supabase/migrations`, mai modifiche manuali in produzione.
 - Lo scope è definito da SPEC.md. Una feature non presente in SPEC.md va prima aggiunta lì.
 
 ## Vincoli noti
